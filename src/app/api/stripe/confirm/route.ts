@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
+import { FILM_KIND } from "@/lib/films";
 
 const BUCKET = process.env.SUPABASE_UPLOAD_BUCKET || "uploads";
 const supabaseUrl = process.env.SUPABASE_URL;
@@ -56,6 +57,10 @@ export async function POST(req: NextRequest) {
 
     const stripe = new Stripe(stripeKey);
     const session = await stripe.checkout.sessions.retrieve(sessionId);
+
+    if (session.metadata?.kind === FILM_KIND) {
+      return NextResponse.json({ error: "Please finish your video order on the film page." }, { status: 400 });
+    }
 
     if (session.payment_status !== "paid") {
       return NextResponse.json({ error: "Payment not completed" }, { status: 402 });

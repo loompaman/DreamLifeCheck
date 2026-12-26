@@ -3,10 +3,14 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
+import { photoCollectionUrl } from "@/lib/collections";
 
 const NAV_LINKS = [
-  { label: "Demo", href: "#demo" },
-  { label: "How It Works", href: "#how-it-works" },
+  { label: "Dream Videos", href: "/" },
+  { label: "For That Guy", href: photoCollectionUrl("guy") },
+  { label: "For That Girl", href: photoCollectionUrl("girl") },
+  { label: "Demo", href: "/photos#demo" },
+  { label: "How It Works", href: "/photos#how-it-works" },
 ];
 
 export default function Navbar() {
@@ -35,13 +39,13 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((l) =>
             l.href.startsWith("/") ? (
               <Link
                 key={l.label}
                 href={l.href}
-                className="px-4 py-2 text-sm text-white/50 hover:text-white/90 rounded-lg hover:bg-white/5 transition-all duration-200"
+                className="px-2 lg:px-4 py-2 text-sm text-white/70 hover:text-white/90 rounded-lg hover:bg-white/5 transition-all duration-200"
               >
                 {l.label}
               </Link>
@@ -49,7 +53,7 @@ export default function Navbar() {
               <a
                 key={l.label}
                 href={l.href}
-                className="px-4 py-2 text-sm text-white/50 hover:text-white/90 rounded-lg hover:bg-white/5 transition-all duration-200"
+                className="px-2 lg:px-4 py-2 text-sm text-white/70 hover:text-white/90 rounded-lg hover:bg-white/5 transition-all duration-200"
               >
                 {l.label}
               </a>
@@ -58,7 +62,7 @@ export default function Navbar() {
         </div>
 
         {/* CTA */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden lg:flex items-center">
           <Link
             href="/upload"
             className="relative group overflow-hidden px-5 py-2.5 rounded-full text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.04]"
@@ -80,9 +84,11 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-xl glass"
+          className="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-xl glass"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Menu"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          aria-controls="photo-navigation-menu"
         >
           <span className={`block w-5 h-px bg-white/70 transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
           <span className={`block w-5 h-px bg-white/70 transition-all duration-300 ${menuOpen ? "opacity-0" : ""}`} />
@@ -92,7 +98,9 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-96" : "max-h-0"}`}
+        id="photo-navigation-menu"
+        inert={!menuOpen}
+        className={`lg:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-96" : "max-h-0"}`}
         style={{ background: "rgba(3,3,10,0.95)", backdropFilter: "blur(30px)" }}
       >
         <div className="px-6 py-4 border-t border-white/5 flex flex-col gap-1">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
-import Script from "next/script";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -16,17 +16,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DreamLifeCheck — See Yourself Living Luxury",
+  title: "DreamLifeCheck — See Yourself Reach Your Goals",
   description:
-    "Upload your photo and see yourself living the luxury life — private jets, supercars, yachts, penthouses. AI-powered dream visualization.",
-  keywords: "luxury lifestyle, AI photo, dream life, supercar, private jet, yacht",
+    "Turn your goals and New Year’s resolutions into personal AI photos and videos.",
+  keywords: "goal visualization, AI video, dream life, AI photo, New Year’s resolutions",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
   },
   openGraph: {
-    title: "DreamLifeCheck — See Yourself Living Luxury",
-    description: "Upload your photo and see yourself living the luxury life.",
+    title: "DreamLifeCheck — See Yourself Reach Your Goals",
+    description: "See your goals come to life in a personalized film.",
     type: "website",
   },
 };
@@ -39,18 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <body className="antialiased font-sans">
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-23B2G0CQKQ"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-23B2G0CQKQ');
-          `}
-        </Script>
+        <Analytics />
         {children}
       </body>
     </html>

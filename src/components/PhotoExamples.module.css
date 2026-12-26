@@ -1,0 +1,57 @@
+.section {
+  position: relative;
+  width: min(1190px, 88%);
+  margin-inline: auto;
+  padding-block: clamp(3.75rem, 6vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 7%;
+}
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--glow), .37), transparent);
+}
+.copy h2 em { display: block; }
+.copy p {
+  margin: 1rem 0 1.65rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.65;
+  max-width: 25rem;
+  text-wrap: pretty;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  padding: .8rem 1.4rem;
+  border-radius: 2rem;
+  color: var(--gold-pale);
+  font-size: .95rem;
+  font-weight: 600;
+  background: rgba(var(--glow), .055);
+}
+.link:hover { border-color: var(--gold); background: rgba(var(--glow), .1); }
+.copy small { display: block; margin-top: .9rem; color: var(--muted); font-size: .875rem; }
+.viewer { min-width: 0; }
+.viewer section h2 { font-size: clamp(1.3rem, 2vw, 1.65rem); }
+.viewer section button[aria-haspopup="dialog"] { cursor: zoom-in; }
+@media (max-width: 900px) {
+  .section {
+    width: min(90%, 610px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 3.25rem;
+  }
+  .copy { text-align: center; }
+  .copy h2 em { display: inline; }
+  .copy p { margin: 1rem auto 1.25rem; max-width: 30rem; }
+}
+@media (max-width: 475px) {
+  .viewer section h2 { font-size: 1.12rem; }
+}

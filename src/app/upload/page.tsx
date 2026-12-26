@@ -1,35 +1,34 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState, useCallback, useEffect, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { saveUploadCache, loadUploadCache, clearUploadCache } from "@/lib/uploadCache";
-
-const SCENARIOS = [
-  { id: "jet",        label: "Private Jet",  emoji: "✈️",  desc: "Gulfstream · Dubai Tarmac",  accent: "#38bdf8", price: 5, demo: "/demo-jet-dubai.png" },
-  { id: "ferrari",    label: "Supercar",     emoji: "🏎️", desc: "Ferrari · Lamborghini",       accent: "#f59e0b", price: 5, demo: "/demo-ferrari.png"   },
-  { id: "yacht",      label: "Superyacht",   emoji: "🛥️", desc: "Monaco Harbour · Open Sea",   accent: "#2dd4bf", price: 5, demo: "/demo-yacht.png"     },
-  { id: "monaco",     label: "Monaco",       emoji: "🏁",  desc: "Casino Square · Grand Prix",  accent: "#a855f7", price: 5, demo: "/demo-monaco.png"    },
-  { id: "club",       label: "Night Club",   emoji: "🍾",  desc: "VIP Table · Bottle Service",  accent: "#f472b6", price: 5, demo: "/demo-club.png"      },
-  { id: "racetrack",  label: "Race Track",   emoji: "🏆",  desc: "F1 Paddock · Track Day",      accent: "#fb923c", price: 5, demo: "/demo-racetrack.png" },
-  { id: "restaurant", label: "Fine Dining",  emoji: "🍽️", desc: "Michelin Star · Rooftop",     accent: "#34d399", price: 5, demo: "/demo-restaurant.png"},
-  { id: "jet2",       label: "Jet Boarding", emoji: "🛫",  desc: "Stairs · Golden Hour",       accent: "#818cf8", price: 5, demo: "/demo-jet.png"       },
-];
-
-const PRICE_BY_COUNT: Record<number, number> = {
-  1: 5,
-  4: 15,
-  8: 30,
-};
+import { SCENARIOS, PRICE_BY_COUNT, exampleImage } from "@/lib/collections";
 
 const priceForCount = (count: number) => PRICE_BY_COUNT[count] ?? 0;
 
 export default function UploadPage() {
+  return (
+    <Suspense fallback={<main className="min-h-screen"><Navbar /></main>}>
+      <UploadForm />
+    </Suspense>
+  );
+}
+
+function UploadForm() {
+  const params = useSearchParams();
+  const collection = params.get("collection");
+  const audience = collection === "girl" || collection === "guy" ? collection : null;
+  const requested = SCENARIOS.find((s) => s.id === params.get("scene"))?.id;
+  const scenarios = audience
+    ? SCENARIOS.map((s) => ({ ...s, demo: exampleImage(audience, s.id) }))
+    : SCENARIOS;
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string[]>(["jet"]);
+  const [selected, setSelected] = useState<string[]>([requested ?? "jet"]);
   const [previewScenario, setPreviewScenario] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -44,7 +43,7 @@ export default function UploadPage() {
         const url = URL.createObjectURL(cached.photo);
         objectUrlRef.current = url;
         setPreview(url);
-        setSelected(cached.scenarios?.length ? cached.scenarios : ["jet"]);
+        if (!requested && cached.scenarios?.length) setSelected(cached.scenarios);
         setFile(new File([cached.photo], cached.photoName ?? "photo.jpg", { type: cached.photo.type }));
       } catch {
         // ignore cache errors
@@ -58,7 +57,7 @@ export default function UploadPage() {
         objectUrlRef.current = null;
       }
     };
-  }, []);
+  }, [requested]);
 
   const handleFile = useCallback((f: File) => {
     if (!f.type.startsWith("image/")) { setError("Please upload a JPG, PNG or WEBP image"); return; }
@@ -250,7 +249,7 @@ export default function UploadPage() {
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {SCENARIOS.map((s) => {
+              {scenarios.map((s) => {
                 const on = selected.includes(s.id);
                 return (
                   <div key={s.id}
@@ -380,14 +379,14 @@ export default function UploadPage() {
           </button>
 
           <p className="text-center text-white/20 text-xs">
-            Your photo is never stored · results shown instantly after payment
+            Your photos will be emailed to you within 24 hours of payment.
           </p>
         </div>
       </div>
 
       {/* ── Lightbox modal ── */}
       {previewScenario && (() => {
-        const s = SCENARIOS.find(x => x.id === previewScenario)!;
+        const s = scenarios.find(x => x.id === previewScenario)!;
         const on = selected.includes(s.id);
         return (
           <div

@@ -1,0 +1,112 @@
+.home {
+  --gold: #e8c96a;
+  --base: #03030a;
+  --serif: var(--font-playfair), Georgia, serif;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  color-scheme: dark;
+  color: #f5f5f0;
+  background: var(--base);
+  font: 400 1rem/1.6 var(--font-inter), system-ui, sans-serif;
+}
+.brand, .content { width: min(86%, 1160px); margin-inline: auto; }
+.brand { display: flex; align-items: center; gap: 1.15rem; min-height: 96px; }
+.brand span {
+  border-left: 1px solid #e8c96a4a;
+  padding: .18rem 0 .18rem 1.2rem;
+  font-size: .82rem;
+  letter-spacing: .16em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.image { position: absolute; inset: 0 0 0 31%; z-index: -1; overflow: hidden; }
+.image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% center; }
+.image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--base), #03030ad9 13%, #03030a5c 41%, transparent 64%),
+    linear-gradient(0deg, #03030af0, #03030a26 35%, #03030a0a 62%, #03030aa6);
+}
+.content { align-self: center; padding: 3.75rem 0 clamp(6rem,14vh,10.5rem); }
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--gold);
+  border: 1px solid #c9a84c38;
+  border-radius: 2rem;
+  background: #c9a84c0f;
+  padding: .5rem 1rem;
+  font-size: .8rem;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.content h1 {
+  margin: 1.55rem 0;
+  font: 700 clamp(3rem,5.6vw,5.25rem)/1.1 var(--serif);
+  letter-spacing: -.04em;
+}
+.content em {
+  color: var(--gold);
+  background: linear-gradient(135deg,#c9a84c,#f5e6b8 40%,var(--gold) 60%,#c9a84c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 .06em .15em 0;
+  font-weight: 500;
+}
+.content p { color: #c5c3c6; max-width: 27em; font-size: clamp(1.05rem,1.35vw,1.18rem); line-height: 1.65; text-wrap: pretty; }
+.choices { display: flex; gap: 1rem; margin: 2.2rem 0 1.25rem; }
+.choices a {
+  display: grid;
+  place-items: center;
+  line-height: 1.3;
+  color: #14100b;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  min-height: 56px;
+  min-width: 11.6rem;
+  border-radius: 3rem;
+  padding: .9rem 1.6rem;
+  transition: transform .18s, filter .18s;
+}
+.guy { background: linear-gradient(135deg,#b8923e,#e8c96a,#f5e6b8,#c9a84c); box-shadow: 0 0 38px #c9a84c30; }
+.girl { background: linear-gradient(135deg,#c6917c,#e7c7b1,#fbe2d3,#d8aa93); box-shadow: 0 0 38px #e7c7b124; }
+.choices a:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.choices a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.content small { font-size: .9rem; color: #b7b6be; }
+.content small span { margin: 0 .45rem; color: var(--gold); }
+@media (max-width: 980px) {
+  .content p { max-width: 23rem; }
+  .image { left: 36%; }
+  .image img { object-position: 60% center; }
+  .choices a { min-width: 10rem; }
+}
+@media (max-width: 770px) {
+  .home { grid-template-rows: auto 1fr; }
+  .brand { justify-content: center; min-height: 74px; gap: .87rem; }
+  .brand span { padding-left: .9rem; font-size: .74rem; }
+  .brand svg { width: 75px; }
+  .image { inset: 0 0 auto; height: clamp(335px,50svh,575px); }
+  .image img { object-position: 74% center; }
+  .image::after { background: linear-gradient(0deg,var(--base) 0%,#03030a88 20%,transparent 52%,#03030ac9 95%,var(--base)); }
+  .content { text-align: center; padding: clamp(185px,27svh,310px) 0 2.25rem; align-self: end; width: min(92%,550px); }
+  .label { font-size: .75rem; background: #171412ed; padding: .39rem .9rem; }
+  .content h1 { font-size: clamp(2.4rem,11.3vw,3.8rem); margin: 1.1rem 0; }
+  .content p { max-width: 26rem; width: 94%; font-size: 1rem; margin: auto; }
+  .choices { justify-content: center; gap: .75rem; margin: 1.6rem auto 1rem; max-width: 24rem; }
+  .choices a { flex: 1; min-width: 0; padding: .85rem .55rem; font-size: 1rem; min-height: 51px; }
+}
+@media (max-width: 360px) {
+  .content h1 { font-size: 10.9vw; }
+  .choices a { font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) { .choices a { transition: none; } }
+@media (forced-colors: active) { .content em { -webkit-text-fill-color: currentColor; } }

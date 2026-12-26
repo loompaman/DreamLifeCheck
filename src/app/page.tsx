@@ -1,21 +1,17 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import TransformDemo from "@/components/TransformDemo";
-import HowItWorks from "@/components/HowItWorks";
-import Testimonials from "@/components/Testimonials";
-import CTASection from "@/components/CTASection";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+import CollectionHome from "@/components/CollectionHome";
 
-export default function Home() {
-  return (
-    <main className="bg-[#03030a] min-h-screen">
-      <Navbar />
-      <Hero />
-      <TransformDemo />
-      <HowItWorks />
-      <Testimonials />
-      <CTASection />
-      <Footer />
-    </main>
-  );
+const title = "See yourself reach your goals | DreamLifeCheck";
+const description = "Turn your selfie and New Year’s resolution into personalized photos and short films. Explore For That Guy or For That Girl.";
+const url = "https://dreamlifecheck.com/";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, images: ["https://dreamlifecheck.com/goals/medal.webp"] },
+};
+
+export default function Page() {
+  return <CollectionHome />;
 }

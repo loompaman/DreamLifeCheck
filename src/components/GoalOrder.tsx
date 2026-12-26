@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Camera, Check, ImagePlus, LockKeyhole, X } from "lucide-react";
+import { ArrowLeft, Camera, Check, ImagePlus, LockKeyhole, X } from "lucide-react";
 import { before, lengths, type FilmAudience, type FilmTier } from "@/lib/films";
 import { storyboards } from "@/lib/storyboards";
 import { Sample, Wordmark } from "./GoalPage";
@@ -161,7 +161,7 @@ export default function GoalOrder({ preview }: { preview: boolean }) {
     finally { setBusy(false); }
   }
 
-  return <div className={brand.page}>
+  return <div className={brand.page} data-collection={audience}>
     <header className={s.header}><Link href={home} aria-label="Back to video examples"><ArrowLeft size={22} /></Link><Wordmark /></header>
     <main className={s.main}>
       {preview && <p className={s.notice}>Preview only. Photos stay on this device. No payment or order is sent.</p>}
@@ -217,7 +217,7 @@ export default function GoalOrder({ preview }: { preview: boolean }) {
             <li key={step}><Check size={18}/>{step}</li>)}</ul>
           {error && <p className={s.error}>{error}</p>}
           <button type="submit" className={brand.action + " " + s.submit} disabled={busy}>
-            {busy ? "Opening checkout…" : (preview ? "Preview" : "See") + " my 3 storyboards · $" + price}<ArrowRight size={19}/>
+            {busy ? "Opening checkout…" : (preview ? "Preview" : "See") + " my 3 storyboards · $" + price}
           </button>
           <small className={s.secure}><LockKeyhole size={14} />{preview ? "Preview only · No charge" : "Secure checkout by Stripe · Pay once"}</small>
         </section>
@@ -241,7 +241,7 @@ export default function GoalOrder({ preview }: { preview: boolean }) {
           </label>)}
           {error && <p className={s.error} role="alert">{error}</p>}
           <button className={brand.action+" "+s.submit} type="button" disabled={busy} onClick={submit}>
-            {preview ? "Preview approval" : "Approve my film"} <ArrowRight size={18}/>
+            {preview ? "Preview approval" : "Approve my film"}
           </button>
           {preview && <button className={s.textButton} type="button" onClick={() => go("order")}>Back to photos and goal</button>}
         </section>
@@ -253,7 +253,7 @@ export default function GoalOrder({ preview }: { preview: boolean }) {
           {preview && <><h3>{selected.title}</h3>{shots.map((shot,i) => <p key={i}>{i+1}. {shot}</p>)}</>}
         </div>
         {preview && <button type="button" className={s.textButton} onClick={() => go("boards")}>Edit the storyboard</button>}
-        <Link className={brand.action} href={home}>Back to DreamLifeCheck <ArrowRight size={17}/></Link>
+        <Link className={brand.action} href={home}>Back to DreamLifeCheck</Link>
       </section>}
     </main>
   </div>;

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ArrowRight, Check, Play, Sparkle, Sun, X } from "lucide-react";
+import Logo from "./Logo";
+import { Play, Sparkle, X, Zap } from "lucide-react";
 import { before, examples, lengths, startLink, type Film, type FilmAudience, type FilmTier } from "@/lib/films";
 import s from "./GoalPage.module.css";
 
@@ -30,7 +31,7 @@ const versions = {
 
 export function Wordmark() {
   return <Link className={s.logo} href="/" aria-label="DreamLifeCheck home">
-    <span><Sun size={33} strokeWidth={2} /><Check size={18} strokeWidth={3.5} /></span>DreamLifeCheck
+    <Logo size={40} />
   </Link>;
 }
 
@@ -55,11 +56,10 @@ export function Sample({ film, hero = false }: { film: Film; hero?: boolean }) {
           alt="Before, the original selfie" priority={hero} />
         {hero && <span>Before</span>}
       </span>
-      {hero && <span className={s.after}>
-        <svg width="51" height="31" viewBox="0 0 51 31" fill="none" aria-hidden="true">
-          <path d="M49 25Q19 33 5 4M2 19L4 3L20 9" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>After · {current.title}
-      </span>}
+      {hero && <>
+        <span className={s.after}>After <Sparkle size={13} fill="currentColor" /></span>
+        <span className={s.caption}>{current.title}</span>
+      </>}
     </button>
     <dialog ref={dialog} className={s.modal} aria-label={current.title}
       onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}
@@ -76,17 +76,11 @@ export function Sample({ film, hero = false }: { film: Film; hero?: boolean }) {
   </>;
 }
 
-function Wave({ flip = false }: { flip?: boolean }) {
-  return <svg className={flip ? s.flip : s.wave} viewBox="0 0 1440 64" aria-hidden="true" preserveAspectRatio="none">
-    <path d="M0 26 C295 -48 545 71 861 30 S1216 -4 1440 29 L1440 64 H0Z" fill="currentColor" />
-  </svg>;
-}
-
 export default function GoalPage({ audience }: { audience: FilmAudience }) {
   const page = versions[audience];
   const start = startLink(audience);
   const photos = audience === "all" ? "/photos" : "/for-that-" + audience + "/photos";
-  return <div className={s.page}>
+  return <div className={s.page} data-collection={audience}>
     <header className={s.header}>
       <nav className={s.wrap} aria-label="Main">
         <Wordmark />
@@ -95,7 +89,7 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
           <a href="#how">How it works</a>
           <a href="#pricing">Pricing</a>
         </div>
-        <Link href={start} className={s.action}>Start with a photo <ArrowRight size={17} /></Link>
+        <Link href={start} className={s.action}><Zap aria-hidden="true" size={17} fill="currentColor" /> Start with a photo</Link>
       </nav>
     </header>
     <main>
@@ -105,17 +99,16 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
           <h1>{page.title}<br /><em>{page.ending}</em></h1>
           <p>{page.intro}</p>
           <div className={s.buttons}>
-            <Link href={start} className={s.action}>Start with a photo <ArrowRight size={20} /></Link>
+            <Link href={start} className={s.action}><Zap aria-hidden="true" size={17} fill="currentColor" /> Start with a photo</Link>
             <a className={s.outline} href="#examples">See examples</a>
           </div>
           <small>From $24 <b>·</b> One-time payment</small>
         </div>
         <div className={s.heroFilm}><Sample film={page.film} hero /></div>
       </section>
-      <Wave />
       <section className={s.examples} id="examples">
         <div className={s.wrap}>
-          <h2>One selfie. A big moment.</h2>
+          <h2>One selfie. <em>A big moment.</em></h2>
           <p>Play a 20-second preview made with AI photos and music.</p>
           <div className={s.gallery}>
             {page.picks.map(film => <article key={film}>
@@ -130,9 +123,8 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
           </nav>
         </div>
       </section>
-      <Wave flip />
       <section id="how" className={s.wrap + " " + s.steps}>
-        <h2>How it works</h2>
+        <h2>How it <em>works</em></h2>
         <div className={s.gallery}>
           {[
             ["Share your goal", "Add 1–6 clear photos and describe the moment you want to see."],
@@ -144,7 +136,7 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
         </div>
       </section>
       <section id="pricing" className={s.pricing}>
-        <h2>Pick a length.</h2>
+        <h2>Pick a <em>length.</em></h2>
         <p>Three storyboards and up to three changes included.</p>
         <div className={s.tags}>
           {(Object.keys(lengths) as FilmTier[]).map(tier => {
@@ -154,11 +146,11 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
               <h3>{item.seconds} seconds</h3>
               <p>{item.detail}</p>
               <strong>${item.price}</strong>
-              <Link className={s.action} href={startLink(audience, tier)}>Choose {item.seconds} seconds <ArrowRight size={18}/></Link>
+              <Link className={s.action} href={startLink(audience, tier)}>Choose {item.seconds} seconds</Link>
             </article>;
           })}
         </div>
-        <p className={s.other}>Prefer still photos? <Link href={photos}>See before and after <ArrowRight size={15}/></Link></p>
+        <p className={s.other}>Prefer still photos? <Link href={photos}>See before and after</Link></p>
       </section>
     </main>
     <footer className={s.wrap + " " + s.foot}><Wordmark/><Link href="/for-that-guy">For That Guy</Link>

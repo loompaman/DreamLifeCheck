@@ -5,7 +5,7 @@ import Script from "next/script";
 
 export default function Analytics() {
   // A return from Stripe can have a private session identifier in the URL.
-  if (usePathname() === "/start") return null;
+  if (usePathname().endsWith("/start")) return null;
   return (
     <>
       <Script

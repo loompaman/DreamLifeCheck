@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { startLink } from "@/lib/films";
 import {
   assertPrivateBucket, ensureSameOrigin, errorResponse, FILM_KIND, FilmError,
   getConfig, insertOrder, isAudience, isTier, json, MAX_PHOTO_BYTES,
@@ -84,8 +85,8 @@ export async function POST(request: NextRequest) {
         },
         quantity: 1,
       }],
-      success_url: `${config.baseUrl}/start?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${config.baseUrl}/start?tier=${tier}&audience=${audience}`,
+      success_url: `${config.baseUrl}${startLink(audience)}?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${config.baseUrl}${startLink(audience, tier)}`,
       metadata,
       payment_intent_data: { metadata },
     }, { idempotencyKey: `film-checkout/${id}` });

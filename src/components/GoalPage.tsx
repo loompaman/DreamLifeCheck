@@ -4,17 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Logo from "./Logo";
+import PhotoExamples from "./PhotoExamples";
+import { type Audience, photoCollectionUrl } from "@/lib/collections";
 import { Play, Sparkle, X, Zap } from "lucide-react";
-import { before, examples, lengths, startLink, type Film, type FilmAudience, type FilmTier } from "@/lib/films";
+import { before, examples, lengths, startLink, type Film, type FilmTier } from "@/lib/films";
 import s from "./GoalPage.module.css";
 
 const versions = {
-  all: {
-    tag: "New Year’s resolutions",
-    title: "See yourself", ending: "reach your goals.",
-    intro: "Upload a selfie and tell us your dream. We’ll turn it into a short AI video of you making it happen.",
-    film: "girl-finish", picks: ["keys", "guy-finish", "cafe"],
-  },
   girl: {
     tag: "For That Girl",
     title: "See yourself", ending: "living your dream.",
@@ -76,16 +72,17 @@ export function Sample({ film, hero = false }: { film: Film; hero?: boolean }) {
   </>;
 }
 
-export default function GoalPage({ audience }: { audience: FilmAudience }) {
+export default function GoalPage({ audience }: { audience: Audience }) {
   const page = versions[audience];
   const start = startLink(audience);
-  const photos = audience === "all" ? "/photos" : "/for-that-" + audience + "/photos";
+  const photos = photoCollectionUrl(audience);
   return <div className={s.page} data-collection={audience}>
     <header className={s.header}>
       <nav className={s.wrap} aria-label="Main">
         <Wordmark />
         <div className={s.nav}>
-          <a href="#examples">Examples</a>
+          <a href="#examples">Videos</a>
+          <a href="#photos">Photos</a>
           <a href="#how">How it works</a>
           <a href="#pricing">Pricing</a>
         </div>
@@ -100,9 +97,9 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
           <p>{page.intro}</p>
           <div className={s.buttons}>
             <Link href={start} className={s.action}><Zap aria-hidden="true" size={17} fill="currentColor" /> Start with a photo</Link>
-            <a className={s.outline} href="#examples">See examples</a>
+            <a className={s.outline} href="#photos">See photos</a>
           </div>
-          <small>From $24 <b>·</b> One-time payment</small>
+          <small>Films from $24 <b>·</b> One-time payment</small>
         </div>
         <div className={s.heroFilm}><Sample film={page.film} hero /></div>
       </section>
@@ -116,13 +113,9 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
               <h3>{examples[film].title}</h3>
             </article>)}
           </div>
-          <nav className={s.audiences} aria-label="Collections">
-            <Link aria-current={audience === "guy" ? "page" : undefined} href="/for-that-guy">For That Guy</Link>
-            <span>✦</span>
-            <Link aria-current={audience === "girl" ? "page" : undefined} href="/for-that-girl">For That Girl</Link>
-          </nav>
         </div>
       </section>
+      <PhotoExamples audience={audience} />
       <section id="how" className={s.wrap + " " + s.steps}>
         <h2>How it <em>works</em></h2>
         <div className={s.gallery}>
@@ -153,8 +146,8 @@ export default function GoalPage({ audience }: { audience: FilmAudience }) {
         <p className={s.other}>Prefer still photos? <Link href={photos}>See before and after</Link></p>
       </section>
     </main>
-    <footer className={s.wrap + " " + s.foot}><Wordmark/><Link href="/for-that-guy">For That Guy</Link>
-      <Link href="/for-that-girl">For That Girl</Link><Link href={photos}>Photos</Link>
+    <footer className={s.wrap + " " + s.foot}><Wordmark/><Link href="/">Choose a collection</Link>
+      <Link href={photos}>Photos</Link>
     </footer>
   </div>;
 }

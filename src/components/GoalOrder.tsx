@@ -25,10 +25,13 @@ function message(error: unknown) {
   return error instanceof Error ? error.message : "Something went wrong. Please try again.";
 }
 
-export default function GoalOrder({ preview }: { preview: boolean }) {
+export default function GoalOrder({ preview, initialAudience = "all" }: {
+  preview: boolean;
+  initialAudience?: FilmAudience;
+}) {
   const [stage, setStage] = useState<Stage>("loading");
   const [session, setSession] = useState("");
-  const [audience, setAudience] = useState<FilmAudience>("all");
+  const [audience, setAudience] = useState<FilmAudience>(initialAudience);
   const [tier, setTier] = useState<FilmTier>("clip");
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [goal, setGoal] = useState("");
@@ -53,7 +56,7 @@ export default function GoalOrder({ preview }: { preview: boolean }) {
     // Keep a Stripe return usable on refresh without leaving it in the address bar.
     const id = params.get("session_id") || (params.has("review") && history.state?.filmSession);
     if (!preview && params.has("session_id") && id) {
-      history.replaceState({ ...history.state, filmSession: id }, "", "/start?review=1");
+      history.replaceState({ ...history.state, filmSession: id }, "", location.pathname + "?review=1");
     }
     const a = params.get("audience");
     const active = new AbortController();
@@ -73,13 +76,14 @@ export default function GoalOrder({ preview }: { preview: boolean }) {
         }
       } else {
         setTier(params.get("tier") === "movie" ? "movie" : "clip");
-        if (a === "girl" || a === "guy") setAudience(a);
+        // Only legacy /start links can choose an audience via the query string.
+        setAudience(initialAudience === "all" && (a === "girl" || a === "guy") ? a : initialAudience);
         setStage("order");
       }
     }
     void init();
     return () => { active.abort(); cache.forEach(url => URL.revokeObjectURL(url)); cache.clear(); };
-  }, [preview]);
+  }, [preview, initialAudience]);
 
   function go(next: Stage) {
     setStage(next);
@@ -154,7 +158,7 @@ export default function GoalOrder({ preview }: { preview: boolean }) {
       });
       if (result.submitted) {
         setSession("");
-        history.replaceState({ ...history.state, filmSession: undefined }, "", "/start");
+        history.replaceState({ ...history.state, filmSession: undefined }, "", location.pathname);
         go("done");
       }
     } catch (e) { setError(message(e)); }

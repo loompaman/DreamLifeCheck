@@ -55,7 +55,7 @@
 .page section {scroll-margin-top:76px}
 .wrap {width:min(1190px,88%);margin-inline:auto}
 .header {position:sticky;z-index:5;top:0;background:color-mix(in srgb,var(--paper) 89%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid #ffffff0f}
-.header nav,.foot,.logo,.nav,.buttons,.action,.outline,.eyebrow,.audiences,.modalTitle {display:flex;align-items:center}
+.header nav,.foot,.logo,.nav,.buttons,.action,.outline,.eyebrow,.modalTitle {display:flex;align-items:center}
 .header nav {min-height:80px;justify-content:space-between;gap:26px}
 .logo {flex:none;line-height:0}
 .logo svg {display:block}
@@ -78,7 +78,7 @@
 .eyebrow {display:inline-flex;background:rgba(var(--glow),.06);border:1px solid var(--line);padding:8px 16px;gap:10px;border-radius:40px}
 .copy h1 {font-size:clamp(42px,4.85vw,66px);margin:23px 0 25px;line-height:1.11;letter-spacing:-.04em;font-weight:700}
 .copy em {font-style:italic;letter-spacing:-.043em;white-space:nowrap}
-.page[data-collection]:not([data-collection="all"]) .copy h1 {font-weight:500}
+.page[data-collection] .copy h1 {font-weight:500}
 .copy p {font-size:clamp(17px,1.35vw,19px);line-height:1.66;max-width:435px;color:var(--muted);letter-spacing:-.012em;text-wrap:pretty}
 .buttons {gap:14px;margin:32px 0 19px}
 .copy small {display:block;font-size:14px;letter-spacing:.01em;color:var(--muted)}
@@ -118,10 +118,10 @@
 .thumbnail .polaroid img {border-radius:5px}
 .thumbnail .play {width:48px;height:48px}
 .examples h3 {margin-top:25px;font-size:clamp(21px,1.8vw,26px)}
-.audiences {justify-content:center;gap:24px;margin-top:45px;font-size:15px;font-weight:500}
-.audiences span {color:var(--gold-light)}
-.audiences a {border-bottom:1px solid var(--line);padding:5px 0}
-.audiences a:hover,.audiences a[aria-current] {color:var(--gold-pale);border-color:currentColor}
+
+
+
+
 .steps {padding:80px 0 100px}
 .steps .gallery {gap:20px}
 .steps article {padding:0 2%}
@@ -185,7 +185,7 @@
   .gallery {flex-direction:column;margin:34px 0 0;align-items:center}
   .examples article {width:95%;min-width:0}
   .examples h3 {margin:19px auto 10px;font-size:23px}
-  .audiences {margin-top:28px}
+
   .steps {padding:50px 0 58px}
   .steps .gallery {gap:31px}
   .steps p {margin-top:9px}

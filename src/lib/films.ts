@@ -19,8 +19,6 @@ export type Film = keyof typeof examples;
 export const before = { girl: "/for-that-girl/before.webp", guy: "/demo-person.jpg" };
 
 export function startLink(audience: FilmAudience, tier?: FilmTier) {
-  const params = new URLSearchParams();
-  if (tier) params.set("tier", tier);
-  if (audience !== "all") params.set("audience", audience);
-  return params.size ? "/start?" + params.toString() : "/start";
+  const path = audience === "all" ? "/start" : `/for-that-${audience}/start`;
+  return tier ? `${path}?tier=${tier}` : path;
 }

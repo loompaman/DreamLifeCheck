@@ -3,12 +3,12 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
-import { photoCollectionUrl } from "@/lib/collections";
+import { videoCollectionUrl } from "@/lib/collections";
 
 const NAV_LINKS = [
-  { label: "Dream Videos", href: "/" },
-  { label: "For That Guy", href: photoCollectionUrl("guy") },
-  { label: "For That Girl", href: photoCollectionUrl("girl") },
+  { label: "Home", href: "/" },
+  { label: "For That Guy", href: videoCollectionUrl("guy") },
+  { label: "For That Girl", href: videoCollectionUrl("girl") },
   { label: "Demo", href: "/photos#demo" },
   { label: "How It Works", href: "/photos#how-it-works" },
 ];
